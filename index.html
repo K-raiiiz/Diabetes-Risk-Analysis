@@ -392,6 +392,97 @@
       cursor: pointer;
     }
     .groq-chip:hover { background: rgba(129, 140, 248, 0.25); }
+    /* ── Mobile Responsive Layout ── */
+    @media (max-width: 900px) {
+      body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .left-panel, .center-panel, .right-panel {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border: none;
+        padding: 16px;
+      }
+
+      /* Compact horizontal scrollable nav bar on phones */
+      .left-panel {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .left-panel .subtitle,
+      .left-panel > div:last-child {
+        display: none;
+      }
+      .brand {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .nav-btn {
+        width: auto;
+        flex-shrink: 0;
+        margin-bottom: 0;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+      .nav-btn:hover { transform: none; }
+
+      /* Stack KPI cards nicely */
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .kpi-section-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      /* Stack 2-column inline grids inside sections */
+      .section-card div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      .center-panel {
+        padding: 18px 14px 28px 14px;
+      }
+      .section-card {
+        padding: 16px 14px;
+        margin-bottom: 18px;
+      }
+      .hero-title { font-size: 21px; }
+      .kpi-val { font-size: 20px; }
+
+      /* Controls & Groq chat full width */
+      .right-panel {
+        border-top: 1px solid var(--border);
+      }
+      .groq-key-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .groq-key-bar select {
+        width: 100%;
+      }
+      .groq-chat-box {
+        height: 280px;
+      }
+    }
   </style>
 </head>
 <body>
